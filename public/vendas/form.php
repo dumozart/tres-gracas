@@ -26,6 +26,11 @@ try {
             header('Location: ' . BASE_URL . '/vendas/index.php');
             exit;
         }
+        if ($existente['encomenda_id']) {
+            definirErro('Esta venda veio de uma encomenda. Desfaça a entrega na tela de encomendas.');
+            header('Location: ' . BASE_URL . '/vendas/index.php');
+            exit;
+        }
         $venda = $existente;
     }
 

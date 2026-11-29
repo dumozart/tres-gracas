@@ -17,8 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarCsrf($_POST['csrf'] ?? ''))
 try {
     $modelo = new Venda();
     $id = (int) ($_POST['id'] ?? 0);
-    if ($modelo->buscar($id) === null) {
+    $venda = $modelo->buscar($id);
+    if ($venda === null) {
         definirErro('Venda não encontrada.');
+    } elseif ($venda['encomenda_id']) {
+        definirErro('Esta venda veio de uma encomenda. Desfaça a entrega na tela de encomendas.');
     } else {
         $modelo->excluir($id);
         definirAviso('Venda excluída.');

@@ -85,11 +85,14 @@ require __DIR__ . '/../../includes/header.php';
         <?php foreach ($vendas as $v): ?>
           <tr>
             <td><?= e((new DateTimeImmutable($v['data']))->format('d/m/Y')) ?></td>
-            <td><?= e($v['produto']) ?></td>
+            <td><?= e($v['produto']) ?><?php if ($v['encomenda_id']): ?> <span class="badge-status badge-entregue">Encomenda</span><?php endif; ?></td>
             <td class="text-end"><?= (int) $v['quantidade'] ?></td>
             <td class="text-end"><?= e(dinheiro((float) $v['valor_total'])) ?></td>
             <td><?= e(Venda::FORMAS[$v['forma_pagamento']] ?? $v['forma_pagamento']) ?></td>
             <td class="text-end">
+              <?php if ($v['encomenda_id']): ?>
+                <span class="text-secondary">Desfaça pela encomenda</span>
+              <?php else: ?>
               <a class="btn btn-sm btn-outline-dark" href="<?= BASE_URL ?>/vendas/form.php?id=<?= (int) $v['id'] ?>">Editar</a>
               <form method="post" action="<?= BASE_URL ?>/vendas/excluir.php" class="d-inline"
                     data-msg="Excluir esta venda de <?= e($v['produto']) ?>?" onsubmit="return confirm(this.dataset.msg)">
@@ -99,6 +102,7 @@ require __DIR__ . '/../../includes/header.php';
                 <input type="hidden" name="a" value="<?= $a ?>">
                 <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
               </form>
+              <?php endif; ?>
             </td>
           </tr>
         <?php endforeach; ?>

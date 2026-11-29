@@ -146,4 +146,36 @@ class Banco
         $stmt->execute([':ini' => $inicio, ':fim' => $fim]);
         return $stmt->fetchAll();
     }
+
+    /**
+     * Encomendas ainda não entregues: quantas são, quanto há a receber (o pagamento é na entrega)
+     * e as próximas a entregar.
+     */
+    public function encomendasPendentes(int $limite = 5): array
+    {
+        $resumo = $this->db->query(
+            "SELECT COUNT(*) AS quantidade, COALESCE(SUM(valor_total), 0) AS total
+               FROM encomendas WHERE status = 'pendente'"
+        )->fetch();
+
+        $stmt = $this->db->prepare(
+            "SELECT e.id, e.data_entrega, e.valor_total, c.nome AS cliente,
+                    (SELECT GROUP_CONCAT(CONCAT(i.quantidade, ' ', p.nome) ORDER BY p.nome SEPARATOR ', ')
+                       FROM encomenda_itens i JOIN produtos p ON p.id = i.produto_id
+                      WHERE i.encomenda_id = e.id) AS itens
+               FROM encomendas e
+               JOIN clientes c ON c.id = e.cliente_id
+              WHERE e.status = 'pendente'
+              ORDER BY e.data_entrega ASC, e.id ASC
+              LIMIT :limite"
+        );
+        $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return [
+            'quantidade' => (int) $resumo['quantidade'],
+            'total'      => (float) $resumo['total'],
+            'proximas'   => $stmt->fetchAll(),
+        ];
+    }
 }

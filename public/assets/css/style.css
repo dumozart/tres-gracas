@@ -154,3 +154,24 @@ dd { margin-bottom: 1rem; }
 .status-prejuizo strong { color: var(--chili); }
 .status-zero, .status-vazio { border-left-color: var(--gold); }
 .barra-gasto span { background: var(--chili); }
+
+/* Encomendas */
+.badge-status {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: .2em .6em;
+  border-radius: 3px;
+}
+.badge-pendente  { background: #f5deaa; color: #5c3d00; }
+.badge-entregue  { background: #cfe8d8; color: #1d5a37; }
+.badge-cancelada { background: #e3e5df; color: #444; }
+.badge-atrasada  { background: #f3cfcb; color: #8a231b; }
+
+.item-linha {
+  display: grid;
+  grid-template-columns: 1fr 6.5rem auto;
+  gap: .5rem;
+  margin-bottom: .5rem;
+  align-items: center;
+}

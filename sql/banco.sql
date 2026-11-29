@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS encomendas (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   cliente_id    INT NOT NULL,
   data_entrega  DATE NOT NULL,
-  status        ENUM('pendente','entregue','paga') NOT NULL DEFAULT 'pendente',
+  status        ENUM('pendente','entregue','cancelada') NOT NULL DEFAULT 'pendente',
   valor_total   DECIMAL(10,2) NOT NULL DEFAULT 0,
   observacao    VARCHAR(255) NULL,
   FOREIGN KEY (cliente_id) REFERENCES clientes(id)

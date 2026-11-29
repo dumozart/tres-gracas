@@ -21,8 +21,16 @@ $secao       = basename(dirname($_SERVER['SCRIPT_NAME'])); // nome da pasta, ex.
              href="<?= BASE_URL ?>/vendas/index.php">Vendas</a>
         </li>
         <li class="nav-item">
+          <a class="nav-link <?= $secao === 'encomendas' ? 'active' : '' ?>"
+             href="<?= BASE_URL ?>/encomendas/index.php">Encomendas</a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link <?= $secao === 'despesas' ? 'active' : '' ?>"
              href="<?= BASE_URL ?>/despesas/index.php">Despesas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <?= $secao === 'clientes' ? 'active' : '' ?>"
+             href="<?= BASE_URL ?>/clientes/index.php">Clientes</a>
         </li>
         <li class="nav-item">
           <a class="nav-link <?= $secao === 'produtos' ? 'active' : '' ?>"
@@ -32,7 +40,7 @@ $secao       = basename(dirname($_SERVER['SCRIPT_NAME'])); // nome da pasta, ex.
           <a class="nav-link <?= $paginaAtual === 'meus_dados.php' ? 'active' : '' ?>"
              href="<?= BASE_URL ?>/meus_dados.php">Meus dados</a>
         </li>
-        <!-- Próximos passos: Clientes, Encomendas, Extrato -->
+        <!-- Próximo passo: Extrato -->
       </ul>
       <span class="navbar-text me-3">Olá, <?= e($_SESSION['usuario_nome'] ?? '') ?></span>
       <a class="btn btn-sm btn-outline-light" href="<?= BASE_URL ?>/logout.php">Sair</a>

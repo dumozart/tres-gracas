@@ -95,6 +95,7 @@ try {
     $maisVendido = $banco->produtoMaisVendido($ini, $fi);
     $maiorGasto  = $banco->categoriaMaiorGasto($ini, $fi);
 
+    $pendentes      = $banco->encomendasPendentes();
     $porCategoria   = $banco->despesasPorCategoria($ini, $fi);
     $maxGasto       = $porCategoria ? (float) $porCategoria[0]['total'] : 1.0;
     $porProduto     = $banco->vendasPorProduto($ini, $fi);
@@ -330,6 +331,47 @@ $pesoGastos = $vendas > 0 ? $despesas / $vendas * 100 : null;
     </div>
   <?php else: ?>
     <p class="mb-0 text-secondary">Nenhuma despesa registrada neste período.</p>
+  <?php endif; ?>
+</section>
+
+<section class="painel mb-4">
+  <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2">
+    <h2 class="h5">Encomendas a entregar</h2>
+    <span class="fw-semibold">
+      <?= $pendentes['quantidade'] ?> <?= $pendentes['quantidade'] === 1 ? 'encomenda' : 'encomendas' ?>,
+      a receber <?= e(dinheiro($pendentes['total'])) ?>
+    </span>
+  </div>
+  <?php if ($pendentes['proximas']): ?>
+    <div class="table-responsive">
+      <table class="table align-middle mb-2">
+        <thead>
+          <tr>
+            <th scope="col">Entrega</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Itens</th>
+            <th scope="col" class="text-end">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($pendentes['proximas'] as $en): ?>
+            <tr>
+              <td>
+                <?= e((new DateTimeImmutable($en['data_entrega']))->format('d/m')) ?>
+                <?php if ($en['data_entrega'] < $hoje->format('Y-m-d')): ?><span class="badge-status badge-atrasada">Atrasada</span><?php endif; ?>
+              </td>
+              <td><?= e($en['cliente']) ?></td>
+              <td><?= e($en['itens'] ?? '') ?></td>
+              <td class="text-end"><?= e(dinheiro((float) $en['valor_total'])) ?></td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+    <a href="<?= BASE_URL ?>/encomendas/index.php">Ver todas as encomendas</a>
+  <?php else: ?>
+    <p class="mb-0 text-secondary">Nenhuma encomenda pendente.
+      <a href="<?= BASE_URL ?>/encomendas/form.php">Registrar encomenda</a></p>
   <?php endif; ?>
 </section>
 
