@@ -1,0 +1,156 @@
+:root {
+  --ink: #1f2a27;
+  --paper: #f5f6f2;
+  --gold: #d99a1e;
+  --gold-dark: #b98010;
+  --chili: #b3342b;
+  --leaf: #2f7d4f;
+  --line: #d9dcd3;
+}
+
+body {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+}
+a { color: var(--gold-dark); }
+
+.btn-gold {
+  background: var(--gold);
+  border: 0;
+  color: var(--ink);
+  font-weight: 600;
+  padding: .65rem 1rem;
+}
+.btn-gold:hover, .btn-gold:focus { background: var(--gold-dark); color: #fff; }
+.form-control:focus, .btn:focus-visible, a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: none;
+  border-color: var(--ink);
+}
+
+/* Menu */
+.navbar-caixa { background: var(--ink); }
+.navbar-caixa .navbar-brand { color: var(--gold); }
+.navbar-caixa .nav-link { color: #dfe3dc; }
+.navbar-caixa .nav-link:hover, .navbar-caixa .nav-link.active { color: #fff; }
+.navbar-caixa .navbar-text { color: #dfe3dc; }
+.navbar-caixa .navbar-toggler { border-color: #6b7873; }
+.navbar-caixa .navbar-toggler-icon { filter: invert(1); }
+
+/* Telas de login e cadastro */
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-ledger {
+  background: var(--ink);
+  color: #f5f6f2;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-ledger h1 { color: var(--gold); font-size: 2.4rem; }
+.auth-ledger .lead { max-width: 30ch; margin-bottom: 2.5rem; }
+
+.ledger { max-width: 26rem; border: 1px solid #44524d; padding: 1.25rem; }
+.ledger-title { font-size: .9rem; color: #aab4ae; margin-bottom: .5rem; }
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px dashed #44524d;
+}
+.ledger-row .in  { color: #8fe0ae; }
+.ledger-row .out { color: #f4a39b; }
+.ledger-total { border-bottom: 0; font-weight: 600; padding-bottom: 0; }
+
+.auth-form { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.auth-box { width: 100%; max-width: 24rem; }
+.auth-box h2 { margin-bottom: 1.5rem; }
+
+@media (max-width: 768px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-ledger { display: none; }
+}
+
+/* Painel */
+.periodo-nav .nav-link { color: var(--ink); }
+.periodo-nav .nav-link.active { background: var(--ink); color: #fff; }
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.resumo-item { padding: 1rem 1.25rem; border-right: 1px solid var(--line); }
+.resumo-item:last-child { border-right: 0; }
+.resumo-rotulo { font-size: .95rem; color: #56625d; }
+.resumo-valor {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.positivo { color: var(--leaf); }
+.negativo { color: var(--chili); }
+
+.painel { background: #fff; border: 1px solid var(--line); padding: 1.25rem; }
+.grafico { position: relative; height: 320px; }
+.progress { height: 1rem; background: #e7e9e2; }
+.progress-bar { background: var(--gold); }
+dt { font-weight: 600; }
+dd { margin-bottom: 1rem; }
+
+@media (max-width: 768px) {
+  .resumo { grid-template-columns: 1fr 1fr; }
+  .resumo-item { border-bottom: 1px solid var(--line); }
+}
+
+/* Produtos */
+.miniatura {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.miniatura-vazia {
+  background: #e7e9e2;
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 46px;
+  text-align: center;
+}
+.form-estreito { max-width: 36rem; }
+
+/* Barra de participação (vendas por produto) */
+.barra { height: .6rem; min-width: 6rem; background: #e7e9e2; }
+.barra span { display: block; height: 100%; background: var(--gold); }
+
+/* Indicador geral de lucro */
+.status {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left-width: 6px;
+  padding: .9rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: baseline;
+}
+.status strong { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.15rem; }
+.status-lucro { border-left-color: var(--leaf); }
+.status-lucro strong { color: var(--leaf); }
+.status-prejuizo { border-left-color: var(--chili); }
+.status-prejuizo strong { color: var(--chili); }
+.status-zero, .status-vazio { border-left-color: var(--gold); }
+.barra-gasto span { background: var(--chili); }
