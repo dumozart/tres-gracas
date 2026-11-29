@@ -1,9 +1,13 @@
 <?php
 // Configurações gerais do sistema.
-// Se mudar o nome da pasta em htdocs, ajuste BASE_URL.
 
 define('APP_NOME', 'Três Graças');
-define('BASE_URL', '/salgados/public');
+
+// Endereço da pasta "public" no navegador, descoberto sozinho a partir da URL atual.
+// Assim funciona com qualquer nome de pasta em htdocs (salgados, tres-gracas-main...).
+$caminhoScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+$posicaoPublic = strpos($caminhoScript, '/public/');
+define('BASE_URL', $posicaoPublic !== false ? substr($caminhoScript, 0, $posicaoPublic + 7) : '');
 
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'salgados');
