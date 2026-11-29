@@ -47,6 +47,6 @@ sql/       criação do banco e dados de exemplo
 ```
 
 ## Integrantes
-- (nome 1)
-- (nome 2)
-- (nome 3)
+- Eduardo Mozart Passos e Silva
+- Jhenefie Antônia Afonso de Sousa
+- Maria Vitória Monteiro Cândido
