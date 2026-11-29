@@ -20,4 +20,6 @@ Se o MySQL tiver senha, ajuste `config/config.php`.
 - `sql/` script de criação do banco
 
 ## Integrantes
-(preencher)
+Eduardo Mozart Passos e Silva
+Jhenefie Antônia Afonso de Sousa
+Maria Vitória Monteiro Cândido
